@@ -27,3 +27,6 @@ local up = hashed(vmath.vector3(0, 1, 0)) -- valid
 --   vmath.vector3(0, 1, 0) = hash: [vmath.vector3(0, 1, 0)]
 -- }
 ```
+
+Now, in practice, anything to be hashed can just be wrapped in `hashed()`
+without a second thought.
