@@ -20,9 +20,13 @@ To install Hashed into your project, just grab the `hashed.lua` module.
 local hashed = require "modules.hashed"
 
 local greet = hashed("Hello world") -- added to cache of hashes
-local hail = hashed("Hello world") -- greet & hail are the same hash object
+local hail = hashed("Hello world") -- same hash returned again
+local farewell = hashed("Goodbye world") -- added to cache
 local forgetful = hashed(greet) -- no problem, forgetful = greet
 local up = hashed(vmath.vector3(0, 1, 0)) -- valid
+
+-- to remove a hash, use the optional second argument
+hashed("Goodbye world", true) -- removed, but farewell still holds the value
 
 -- the module's table now, if it was pprint()'d:
 -- { --[[<memory address>]]
@@ -33,3 +37,4 @@ local up = hashed(vmath.vector3(0, 1, 0)) -- valid
 
 Now, in practice, anything to be hashed can just be wrapped in `hashed()`
 without a second thought.
+

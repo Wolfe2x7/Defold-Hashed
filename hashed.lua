@@ -22,9 +22,17 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 --]]-------------]]--
 
 local hash_cache = setmetatable({}, {
+  __newindex = function(self, hash_key, value)
+    if types.is_hash(hash_key) then return;
+    elseif type(hash_key) ~= 'string' then
+      hash_key = tostring(hash_key);
+    end
+    -- remove hash from cache (assuming 'value' is nil)
+    rawset(self, hash_key, value);
+  end,
   __index = function(self, new_hash)
-    if type(new_hash) ~= 'string' then
-      if types.is_hash(new_hash) then return new_hash; end
+    if types.is_hash(new_hash) then return new_hash;
+    elseif type(new_hash) ~= 'string' then
       new_hash = tostring(new_hash);
       local cached = rawget(self, new_hash);
       if cached then return cached; end
@@ -37,10 +45,13 @@ local hash_cache = setmetatable({}, {
 ---Keeps a cache of hashed strings, so nothing is hashed twice. The argument can
 ---be any type; if it is not a string, 'tostring' will be used to hash it
 ---anyway. If the argument is an anonymous hash, that hash will be returned but
----will not be added to the hash cache.
+---will not be added to the hash cache. If 'remove' is true, the hash will
+---be deleted from the cache instead, if it exists.
 ---@param to_be_hash any
----@return hash
-return function(to_be_hash)
-  return hash_cache[to_be_hash];
+---@param remove? boolean
+---@return hash|nil
+return function(to_be_hash, remove)
+  if not remove then return hash_cache[to_be_hash];
+  else hash_cache[to_be_hash] = nil; end
 end;
 
