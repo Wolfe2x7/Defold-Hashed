@@ -8,7 +8,7 @@ Based on Lerg's idea, but now...
 
 Hashed keeps a cache of hashed strings, so nothing is hashed twice. The
 argument can be any type; if it is not a string, `tostring` will be used to hash
-it anyway. If the argument is an anonymous hash, that hash will be returned but
+it anyway. If the argument is a hash, that hash will be returned but
 will not be added to the hash cache, because the name for its table key (the
 original, unhashed string) cannot be determined.
 
