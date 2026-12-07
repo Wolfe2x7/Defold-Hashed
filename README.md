@@ -13,14 +13,11 @@ will not be added to the hash cache, because the name for its table key (the
 original, unhashed string) cannot be determined.
 
 ## Installation
-To install Hashed into your project, just grab `hashed.lua` or add one of the
-following links to your `game.project` dependencies:
-  - https://github.com/Wolfe2x7/Defold-Hashed/archive/master.zip
-  - URL of a [specific release](https://github.com/Wolfe2x7/Defold-Hashed/releases)
+To install Hashed into your project, just grab the `hashed.lua` module.
 
 ## Usage:
 ```lua
-local hashed = require "hashed"
+local hashed = require "modules.hashed"
 
 local greet = hashed("Hello world") -- added to cache of hashes
 local hail = hashed("Hello world") -- greet & hail are the same hash object
