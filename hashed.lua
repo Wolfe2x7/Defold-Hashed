@@ -42,6 +42,8 @@ local hash_cache = setmetatable({}, {
     return hashed_string;
   end } );
 
+local deleted = hash('nil');
+
 ---Keeps a cache of hashed strings, so nothing is hashed twice. The argument can
 ---be any type; if it is not a string, 'tostring' will be used to hash it
 ---anyway. If the argument is an anonymous hash, that hash will be returned but
@@ -49,9 +51,12 @@ local hash_cache = setmetatable({}, {
 ---be deleted from the cache instead, if it exists.
 ---@param to_be_hash any
 ---@param remove? boolean
----@return hash|nil
+---@return hash
 return function(to_be_hash, remove)
-  if not remove then return hash_cache[to_be_hash];
-  else hash_cache[to_be_hash] = nil; end
+  if not (remove == true) then return hash_cache[to_be_hash];
+  else
+    hash_cache[to_be_hash] = nil;
+    return deleted;
+  end
 end;
 
